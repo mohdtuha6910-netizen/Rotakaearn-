@@ -1,0 +1,131 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #263449;
+  line-height: 1.6;
+}
+
+header {
+  background: #152d4b;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  font-size: 32px;
+  color: #35d6a0;
+}
+
+header p {
+  margin-bottom: 15px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #35d6a0;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  background: #e0f7ef;
+  text-align: center;
+  padding: 45px 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  color: #152d4b;
+}
+
+.welcome p {
+  margin: 12px 0 25px;
+}
+
+.button {
+  display: inline-block;
+  background: #159b70;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  margin-bottom: 30px;
+}
+
+section h2 {
+  margin-bottom: 18px;
+  color: #152d4b;
+}
+
+.job-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.job {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e1e7ef;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+.job h3 {
+  color: #159b70;
+  margin-bottom: 8px;
+}
+
+#about {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+footer {
+  background: #152d4b;
+  color: white;
+  text-align: center;
+  padding: 22px 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .welcome h2 {
+    font-size: 23px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+}
