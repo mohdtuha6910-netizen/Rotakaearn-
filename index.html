@@ -2,78 +2,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rotakaearn - Micro Job Platform</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotakaearn | Work Earn Grow</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#102b50;color:white;padding:20px}
+header h1{margin:0;color:#62e6ae}
+header p{margin:5px 0}
+nav{display:flex;gap:15px;flex-wrap:wrap;margin-top:18px}
+nav button{background:#24466e;color:white;border:0;padding:10px;border-radius:7px}
+main{padding:20px;max-width:1000px;margin:auto}
+.hero{background:#12365e;color:white;padding:30px 20px;border-radius:14px}
+.hero h2{font-size:28px}
+button{cursor:pointer}
+.primary{background:#087e59;color:white;padding:12px 18px;border:0;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #0001}
+.card h3{margin-top:0;color:#087e59}
+section{margin:30px 0}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd4df;border-radius:7px}
+.panel{display:none}
+footer{text-align:center;padding:25px;background:#102b50;color:white}
+.small{color:#68758a;font-size:13px}
+</style>
 </head>
 <body>
 
 <header>
-  <h1>Rotakaearn</h1>
-  <p>Work • Earn • Grow</p>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#jobs">Find Jobs</a>
-    <a href="#about">About</a>
-  </nav>
+<h1>Rotakaearn</h1>
+<p>Work • Earn • Grow</p>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('jobs')">Find Jobs</button>
+<button onclick="show('worker')">Worker</button>
+<button onclick="show('client')">Client</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
 </header>
 
 <main>
-  <section id="home" class="welcome">
-    <h2>Welcome to Rotakaearn!</h2>
-    <p>Discover simple online tasks and build your skills.</p>
-    <a class="button" href="#jobs">Explore Tasks</a>
-  </section>
+<section id="home" class="panel" style="display:block">
+<div class="hero">
+<h2>Welcome to Rotakaearn!</h2>
+<p>Discover simple online tasks and build your skills.</p>
+<button class="primary" onclick="show('jobs')">Explore Tasks</button>
+</div>
+<h2>Available Job Categories</h2>
+<div class="grid">
+<div class="card"><h3>Data Entry</h3>Enter and organize information.</div>
+<div class="card"><h3>Image Labeling</h3>Identify and categorize images.</div>
+<div class="card"><h3>Audio Transcription</h3>Convert audio into written text.</div>
+<div class="card"><h3>Typing Tasks</h3>Type and format documents.</div>
+<div class="card"><h3>Translation</h3>Translate text between languages.</div>
+</div>
+<h2>How Rotakaearn Works</h2>
+<div class="card">
+<p>1. Register for an account.</p>
+<p>2. Find a suitable task.</p>
+<p>3. Complete and submit your work.</p>
+<p>4. Wait for task review.</p>
+</div>
+</section>
 
-  <section id="jobs">
-    <h2>Available Job Categories</h2>
+<section id="jobs" class="panel">
+<h2>Available Demo Jobs</h2>
+<div id="joblist" class="grid"></div>
+</section>
 
-    <div class="job-list">
+<section id="worker" class="panel">
+<h2>Worker Dashboard</h2>
+<div class="card">
+<h3>Welcome, Demo Worker!</h3>
+<p>Demo balance: <strong>$0.00</strong></p>
+<p>Completed tasks: 0</p>
+<p>Pending tasks: 0</p>
+<p class="small">These are demonstration figures, not withdrawable money.</p>
+</div>
+<button class="primary" onclick="show('jobs')">Find Tasks</button>
+</section>
 
-      <article class="job">
-        <h3>Data Entry</h3>
-        <p>Enter and organize information.</p>
-      </article>
+<section id="client" class="panel">
+<h2>Client Dashboard</h2>
+<div class="card">
+<h3>Post a Demo Job</h3>
+<input id="jobtitle" placeholder="Enter job title">
+<select id="jobcategory">
+<option>Data Entry</option>
+<option>Image Labeling</option>
+<option>Audio Transcription</option>
+<option>Typing Tasks</option>
+<option>Translation</option>
+</select>
+<textarea id="jobdescription" placeholder="Describe your task" style="width:100%;height:90px;padding:10px"></textarea>
+<button class="primary" onclick="postJob()">Add Demo Job</button>
+<p class="small">Demo jobs are stored only in this browser session.</p>
+</div>
+</section>
 
-      <article class="job">
-        <h3>Image Labeling</h3>
-        <p>Identify and categorize images.</p>
-      </article>
-
-      <article class="job">
-        <h3>Audio Transcription</h3>
-        <p>Convert audio into written text.</p>
-      </article>
-
-      <article class="job">
-        <h3>Typing Tasks</h3>
-        <p>Type and format documents.</p>
-      </article>
-
-      <article class="job">
-        <h3>Translation</h3>
-        <p>Translate text between languages.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="about">
-    <h2>How Rotakaearn Works</h2>
-    <p>1. Register for an account.</p>
-    <p>2. Find a suitable task.</p>
-    <p>3. Complete and submit your work.</p>
-    <p>4. Wait for task review.</p>
-  </section>
+<section id="admin" class="panel">
+<h2>Admin Dashboard</h2>
+<div class="card">
+<h3>Platform Overview</h3>
+<p>Platform: Rotakaearn</p>
+<p>Mode: Demonstration</p>
+<p id="adminjobs">Demo jobs: 5</p>
+<p>Payment system: Not connected</p>
+<p>User verification: Not connected</p>
+</div>
+</section>
 </main>
 
 <footer>
-  <p>Rotakaearn © 2026</p>
-  <p>Demo website. No real payments are available.</p>
+<p>© 2026 Rotakaearn</p>
+<p>Work • Earn • Grow</p>
+<p class="small">Demonstration platform only. No real payments.</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+let jobs=[
+["Data Entry","Organize sample information."],
+["Image Labeling","Identify objects in sample images."],
+["Audio Transcription","Transcribe a short sample recording."],
+["Typing Tasks","Type a sample paragraph."],
+["Translation","Translate a sample sentence."]
+];
+
+function show(id){
+document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+document.getElementById(id).style.display='block';
+window.scrollTo(0,0);
+}
+
+function renderJobs(){
+document.getElementById('joblist').innerHTML=jobs.map((j,i)=>`
+<div class="card">
+<h3>${j[0]}</h3>
+<p>${j[1]}</p>
+<button class="primary" onclick="alert('This is a demo task. No real payment is available.')">View Demo Task</button>
+</div>`).join('');
+document.getElementById('adminjobs').textContent='Demo jobs: '+jobs.length;
+}
+
+function postJob(){
+let title=document.getElementById('jobtitle').value.trim();
+let category=document.getElementById('jobcategory').value;
+let description=document.getElementById('jobdescription').value.trim();
+if(!title||!description){
+alert('Please enter a title and description.');
+return;
+}
+jobs.push([category+' - '+title,description]);
+renderJobs();
+alert('Demo job added!');
+document.getElementById('jobtitle').value='';
+document.getElementById('jobdescription').value='';
+show('jobs');
+}
+renderJobs();
+</script>
 </body>
 </html>
-
